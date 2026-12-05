@@ -232,3 +232,63 @@ edit(root / "app/build.gradle", [
     ("versionCode 4; versionName '2.2-tls'", "versionCode 5; versionName '2.3-diagnostico-adb'")
 ])
 print("Teste temporario ADB habilitado.")
+
+
+# Automatically start a bounded local connectivity diagnostic after pairing.
+# No commands, stream access, reconnect loop or system-setting changes.
+edit(java / "LocalPairing.java", [
+    ('    private static volatile String state = "idle";',
+     '    private static volatile long adbDeadline = 0L;\n    private static volatile String state = "idle";'),
+    ('static String message() { return message; }', '''static String message() {
+        if ("active".equals(state)) {
+            long seconds = Math.max(0L, (adbDeadline - android.os.SystemClock.elapsedRealtime() + 999L) / 1000L);
+            return String.format(java.util.Locale.ROOT, "ADB ativo • %02d:%02d", seconds / 60L, seconds % 60L);
+        }
+        return message;
+    }'''),
+    ('Pareamento confirmado (sem sessão ADB ativa).', 'Pareamento confirmado. Iniciando teste ADB local…'),
+    ('''                synchronized (LocalPairing.class) { busy = false; }
+                if (done != null) done.finished();''',
+     '''                synchronized (LocalPairing.class) {
+                    boolean startTest = "paired".equals(state);
+                    busy = false;
+                    try { if (done != null) done.finished(); }
+                    finally { if (startTest) testConnection(context.getApplicationContext()); }
+                }'''),
+    ('                result = verified ? "ADB verificado. Teste encerrado." : "Conexão ADB não confirmada.";', '''                if (verified) {
+                    adbDeadline = android.os.SystemClock.elapsedRealtime() + 180000L;
+                    update("active", "ADB ativo");
+                    try { PairingNotifications.result(context, "ADB ativo por até 3 minutos."); } catch (RuntimeException ignored) {}
+                    while (android.os.SystemClock.elapsedRealtime() < adbDeadline && client.isConnected()) {
+                        Thread.sleep(Math.min(500L, Math.max(1L, adbDeadline - android.os.SystemClock.elapsedRealtime())));
+                    }
+                    result = android.os.SystemClock.elapsedRealtime() >= adbDeadline
+                        ? "Tempo encerrado. Sessão ADB fechada."
+                        : "Conexão ADB encerrada antes do limite.";
+                } else {
+                    result = "Conexão ADB não confirmada.";
+                }'''),
+    ('''                update(verified ? "paired" : "error", result);
+                synchronized (LocalPairing.class) { busy = false; }''',
+     '''                adbDeadline = 0L;
+                update(verified ? "paired" : "error", result);
+                try { PairingNotifications.result(context, result); } catch (RuntimeException ignored) {}
+                synchronized (LocalPairing.class) { busy = false; }''')
+])
+edit(java / "MainActivity.java", [
+    ('  @JavascriptInterface public void testAdb() { LocalPairing.testConnection(MainActivity.this); }\n', '')
+])
+edit(root / "app/src/main/assets/index.html", [
+    ('''<div style="display:flex;gap:6px">
+          <button id="connect" class="primary connect" style="flex:1;min-width:0"><span>PAREAR</span></button>
+          <button id="test-adb" class="primary connect" style="flex:1;min-width:0"><span>TESTAR ADB</span></button>
+        </div>''', '<button id="connect" class="primary connect"><span>CONECTAR</span></button>'),
+    ("    $('test-adb').onclick = () => native(b => { b.testAdb(); refreshPairing(); });\n", ""),
+    ("$('connect').disabled=status.state==='busy'; $('test-adb').disabled=status.state==='busy';",
+     "$('connect').disabled=status.state==='busy'||status.state==='active';"),
+    ('#pair-status[data-state="paired"]{', '#pair-status[data-state="active"],#pair-status[data-state="paired"]{')
+])
+edit(root / "app/build.gradle", [
+    ("versionCode 5; versionName '2.3-diagnostico-adb'", "versionCode 6; versionName '2.4-adb-3min'")
+])
+print("Diagnostico automatico de 3 minutos habilitado.")
