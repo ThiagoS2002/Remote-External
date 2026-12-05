@@ -136,3 +136,17 @@ edit(root / "app/build.gradle", [
     ("versionCode 2; versionName '2.0-wifi'", "versionCode 3; versionName '2.1-diagnostico'")
 ])
 print("Diagnostico de pareamento habilitado.")
+
+
+# Conscrypt TLS client-signing compatibility (google/conscrypt#718).
+# Use a new dedicated AndroidKeyStore alias to avoid reusing the previous
+# key's immutable authorization parameters. No trust or protocol changes.
+edit(java / "LocalPairing.java", [
+    ('"external_remote_local_pairing"', '"external_remote_local_pairing_tls_v2"'),
+    ('.setSignaturePaddings(KeyProperties.SIGNATURE_PADDING_RSA_PKCS1, KeyProperties.SIGNATURE_PADDING_RSA_PSS)',
+     '.setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)\n                        .setSignaturePaddings(KeyProperties.SIGNATURE_PADDING_RSA_PKCS1, KeyProperties.SIGNATURE_PADDING_RSA_PSS)')
+])
+edit(root / "app/build.gradle", [
+    ("versionCode 3; versionName '2.1-diagnostico'", "versionCode 4; versionName '2.2-tls'")
+])
+print("Compatibilidade da chave TLS atualizada.")
