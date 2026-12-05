@@ -329,3 +329,49 @@ edit(root / "app/build.gradle", [
     ("versionCode 6; versionName '2.4-adb-3min'", "versionCode 7; versionName '2.5-diagnostico-conexao'")
 ])
 print("Diagnostico de conexao detalhado habilitado.")
+
+
+# A refused socket can be caused by a stale mDNS announcement. Retry once
+# after fresh local discovery; never retry authorization/TLS failures.
+edit(java / "LocalPairing.java", [
+    ('''                stage = "Conexão ADB";
+                verified = client.connect(service.getHost().getHostAddress(), service.getPort()) && client.isConnected();
+                stage = "Monitoramento da sessão";''',
+     '''                stage = "Conexão ADB";
+                try {
+                    verified = client.connect(service.getHost().getHostAddress(), service.getPort()) && client.isConnected();
+                } catch (java.io.IOException first) {
+                    boolean refused = false;
+                    Throwable cause = first;
+                    for (int depth = 0; depth < 5 && cause != null; depth++) {
+                        if (String.valueOf(cause.getMessage()).toLowerCase(java.util.Locale.ROOT).contains("refused")) refused = true;
+                        Throwable next = cause.getCause();
+                        if (next == cause) break;
+                        cause = next;
+                    }
+                    if (!refused) throw first;
+                    try { client.disconnect(); } catch (Exception ignored) {}
+                    Thread.sleep(1500L);
+                    stage = "Redescoberta local";
+                    service = LocalDiscovery.find(context.getApplicationContext(), "_adb-tls-connect._tcp.");
+                    if (service == null) {
+                        result = "Serviço ADB local indisponível após pareamento.";
+                        return;
+                    }
+                    client = new AbsAdbConnectionManager() {
+                        @Override protected PrivateKey getPrivateKey() { return key; }
+                        @Override protected Certificate getCertificate() { return cert; }
+                        @Override protected String getDeviceName() { return "External Remote Local"; }
+                    };
+                    client.setApi(Build.VERSION.SDK_INT);
+                    client.setTimeout(8, java.util.concurrent.TimeUnit.SECONDS);
+                    client.setThrowOnUnauthorised(true);
+                    stage = "Conexão ADB (2ª tentativa)";
+                    verified = client.connect(service.getHost().getHostAddress(), service.getPort()) && client.isConnected();
+                }
+                stage = "Monitoramento da sessão";''')
+])
+edit(root / "app/build.gradle", [
+    ("versionCode 7; versionName '2.5-diagnostico-conexao'", "versionCode 8; versionName '2.6-conexao-local'")
+])
+print("Redescoberta local limitada habilitada.")
