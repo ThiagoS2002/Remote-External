@@ -292,3 +292,40 @@ edit(root / "app/build.gradle", [
     ("versionCode 5; versionName '2.3-diagnostico-adb'", "versionCode 6; versionName '2.4-adb-3min'")
 ])
 print("Diagnostico automatico de 3 minutos habilitado.")
+
+
+# Distinguish pairing from connection failure, and report the failing stage.
+# No raw exception messages, credentials, commands or endpoints are displayed.
+edit(java / "LocalPairing.java", [
+    ('            String result = "Teste ADB não concluído.";',
+     '            String result = "Teste ADB não concluído.";\n            String stage = "Chave local";'),
+    ('                android.net.nsd.NsdServiceInfo service = LocalDiscovery.find(context.getApplicationContext(), "_adb-tls-connect._tcp.");',
+     '                stage = "Descoberta do serviço";\n                android.net.nsd.NsdServiceInfo service = LocalDiscovery.find(context.getApplicationContext(), "_adb-tls-connect._tcp.");'),
+    ('                client.setApi(Build.VERSION.SDK_INT);',
+     '                client.setApi(Build.VERSION.SDK_INT);'),
+    ('                verified = client.connect(service.getHost().getHostAddress(), service.getPort()) && client.isConnected();',
+     '                stage = "Conexão ADB";\n                verified = client.connect(service.getHost().getHostAddress(), service.getPort()) && client.isConnected();\n                stage = "Monitoramento da sessão";'),
+    ('                result = "Teste ADB: " + e.getClass().getSimpleName();',
+     '''                verified = false;
+                Throwable cause = e;
+                String detail = e.getClass().getSimpleName();
+                String category = "";
+                for (int depth = 0; depth < 5 && cause != null; depth++) {
+                    String msg = String.valueOf(cause.getMessage()).toLowerCase(java.util.Locale.ROOT);
+                    if (cause instanceof java.net.SocketTimeoutException || msg.contains("timed out") || msg.contains("timeout")) category = "Tempo limite";
+                    else if (msg.contains("refused")) category = "Conexão recusada";
+                    else if (msg.contains("reset") || msg.contains("broken pipe")) category = "Conexão interrompida";
+                    else if (msg.contains("unauthor") || msg.contains("authentication failed")) category = "Autorização recusada";
+                    else if (msg.contains("closed") || msg.contains("end of stream") || cause instanceof java.io.EOFException) category = "Conexão fechada";
+                    else if (cause instanceof javax.net.ssl.SSLException) category = "Falha TLS";
+                    Throwable next = cause.getCause();
+                    if (next == null || next == cause) break;
+                    cause = next;
+                    detail += " / " + cause.getClass().getSimpleName();
+                }
+                result = stage + ": " + detail + (category.isEmpty() ? "" : " • " + category);''')
+])
+edit(root / "app/build.gradle", [
+    ("versionCode 6; versionName '2.4-adb-3min'", "versionCode 7; versionName '2.5-diagnostico-conexao'")
+])
+print("Diagnostico de conexao detalhado habilitado.")
