@@ -120,3 +120,19 @@ edit(root / "app/src/main/assets/index.html", [
     ("b.pair(port,code)", "b.pair(code)")
 ])
 print("Interface e pareamento local atualizados: somente codigo.")
+
+
+# Diagnostic output: show the failing stage and exception class, never the
+# pairing code, keys, addresses or raw exception text.
+edit(java / "LocalPairing.java", [
+    ("WORKER.execute(() -> {\n            try {", "WORKER.execute(() -> {\n            String stage = \"Descoberta local\";\n            try {"),
+    ('                KeyStore ks =', '                stage = "Android Keystore";\n                KeyStore ks ='),
+    ('                AbsAdbConnectionManager client =', '                stage = "Inicializacao da biblioteca";\n                AbsAdbConnectionManager client ='),
+    ('                boolean ok = client.pair(', '                stage = "Pareamento TLS";\n                boolean ok = client.pair('),
+    ('                update("error", "Não foi possível parear. Confira o código e a depuração sem fio.");',
+     '                Throwable cause = e;\n                for (int depth = 0; depth < 4 && cause.getCause() != null && cause.getCause() != cause; depth++) cause = cause.getCause();\n                update("error", stage + ": " + e.getClass().getSimpleName() + (cause == e ? "" : " / " + cause.getClass().getSimpleName()) + ".");')
+])
+edit(root / "app/build.gradle", [
+    ("versionCode 2; versionName '2.0-wifi'", "versionCode 3; versionName '2.1-diagnostico'")
+])
+print("Diagnostico de pareamento habilitado.")
