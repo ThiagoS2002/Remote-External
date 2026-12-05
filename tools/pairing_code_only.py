@@ -150,3 +150,85 @@ edit(root / "app/build.gradle", [
     ("versionCode 3; versionName '2.1-diagnostico'", "versionCode 4; versionName '2.2-tls'")
 ])
 print("Compatibilidade da chave TLS atualizada.")
+
+
+# Explicit, temporary connection diagnostic. No shell or service streams.
+edit(java / "LocalDiscovery.java", [
+    ("static NsdServiceInfo find(Context context) throws Exception {",
+     '''static NsdServiceInfo find(Context context) throws Exception {
+        return find(context, TYPE);
+    }
+    static NsdServiceInfo find(Context context, String type) throws Exception {'''),
+    ("nsd.discoverServices(TYPE, NsdManager.PROTOCOL_DNS_SD, listener);",
+     "nsd.discoverServices(type, NsdManager.PROTOCOL_DNS_SD, listener);")
+])
+edit(java / "LocalPairing.java", [
+    ("    private static void update(String s, String m)", '''    static synchronized void testConnection(Context context) {
+        if (busy) return;
+        if (Build.VERSION.SDK_INT < 30) { update("error", "Requer Android 11 ou superior."); return; }
+        busy = true;
+        update("busy", "Testando conexão ADB local…");
+        WORKER.execute(() -> {
+            AbsAdbConnectionManager client = null;
+            boolean verified = false;
+            String result = "Teste ADB não concluído.";
+            try {
+                KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+                ks.load(null);
+                final PrivateKey key = (PrivateKey) ks.getKey(ALIAS, null);
+                final Certificate cert = ks.getCertificate(ALIAS);
+                if (key == null || cert == null) {
+                    result = "Realize o pareamento primeiro.";
+                    return;
+                }
+                android.net.nsd.NsdServiceInfo service = LocalDiscovery.find(context.getApplicationContext(), "_adb-tls-connect._tcp.");
+                if (service == null) {
+                    result = "Serviço ADB local não encontrado. Confira a depuração sem fio.";
+                    return;
+                }
+                client = new AbsAdbConnectionManager() {
+                    @Override protected PrivateKey getPrivateKey() { return key; }
+                    @Override protected Certificate getCertificate() { return cert; }
+                    @Override protected String getDeviceName() { return "External Remote Local"; }
+                };
+                client.setApi(Build.VERSION.SDK_INT);
+                client.setTimeout(8, java.util.concurrent.TimeUnit.SECONDS);
+                client.setThrowOnUnauthorised(true);
+                verified = client.connect(service.getHost().getHostAddress(), service.getPort()) && client.isConnected();
+                result = verified ? "ADB verificado. Teste encerrado." : "Conexão ADB não confirmada.";
+            } catch (Exception | LinkageError e) {
+                result = "Teste ADB: " + e.getClass().getSimpleName();
+            } finally {
+                if (client != null) {
+                    try { client.disconnect(); } catch (Exception e) {
+                        verified = false;
+                        result = "Falha ao encerrar teste ADB.";
+                    }
+                }
+                update(verified ? "paired" : "error", result);
+                synchronized (LocalPairing.class) { busy = false; }
+            }
+        });
+    }
+    private static void update(String s, String m)''')
+])
+edit(java / "MainActivity.java", [
+    ("  @JavascriptInterface public String status() {",
+     '''  @JavascriptInterface public void testAdb() { LocalPairing.testConnection(MainActivity.this); }
+  @JavascriptInterface public String status() {''')
+])
+edit(root / "app/src/main/assets/index.html", [
+    ('<button id="connect" class="primary connect"><span>PAREAR</span></button>',
+     '''<div style="display:flex;gap:6px">
+          <button id="connect" class="primary connect" style="flex:1;min-width:0"><span>PAREAR</span></button>
+          <button id="test-adb" class="primary connect" style="flex:1;min-width:0"><span>TESTAR ADB</span></button>
+        </div>'''),
+    ("    $('connect').onclick = () => {",
+     "    $('test-adb').onclick = () => native(b => { b.testAdb(); refreshPairing(); });\n    $('connect').onclick = () => {"),
+    ("$('connect').disabled=status.state==='busy';",
+     "$('connect').disabled=status.state==='busy'; $('test-adb').disabled=status.state==='busy';")
+])
+edit(root / "app/build.gradle", [
+    ("versionCode 4; versionName '2.2-tls'", "versionCode 5; versionName '2.3-diagnostico-adb'")
+])
+print("Teste temporario ADB habilitado.")
