@@ -26,6 +26,9 @@ jobs:
             exit 1
           fi
 
+      - name: Atualizar pareamento por codigo
+        run: python3 tools/pairing_code_only.py "$PROJECT_DIR"
+
       - name: Configurar Java 17
         uses: actions/setup-java@v4
         with:
