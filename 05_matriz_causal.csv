@@ -1,0 +1,7 @@
+﻿id;tema;evidencia;limite;evidencia_necessaria
+C01;Origem do patch;Arquivos recuperados e hashes conhecidos;Autoria e cadeia de distribuição não comprovadas;Proveniência oficial da evidência
+C02;Autorização do código;Configuração externa e referências InjectFix;Aceitação real e causa raiz não comprovadas;Decisão autenticada do carregador em build identificada
+C03;Execução;Referências a funções e componentes;Sem observação do runtime;Telemetria de integridade oficial
+C04;Efeito na partida;Referências funcionais;Sem resultado autoritativo;Resultados de invariantes e controles legítimos
+C05;Correção;Modelos e protocolo defensivo;Sem resultado oficial;T01–T15 e regressões aplicáveis com evidências
+C06;Generalização;Quatro hashes conhecidos;Sem corpus legítimo independente;Corpus oficial rotulado e métricas com denominadores

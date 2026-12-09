@@ -1,0 +1,13 @@
+﻿referencia;ocorrencias;interpretacao
+IFix.ILFixInterfaceBridge;2;"Ocorrência textual; não demonstra execução"
+IFix.WrappersManagerImpl;1;"Ocorrência textual; não demonstra execução"
+System.Net.Sockets.Socket;3;"Ocorrência textual; não demonstra execução"
+UnityWebRequest;6;"Ocorrência textual; não demonstra execução"
+__RemoteModuleBytes;1;"Ocorrência textual; não demonstra execução"
+__EspLineEnabled;1;"Ocorrência textual; não demonstra execução"
+__EspBoxEnabled;1;"Ocorrência textual; não demonstra execução"
+__EspHPEnabled;1;"Ocorrência textual; não demonstra execução"
+UnlimitedAmmo;1;"Ocorrência textual; não demonstra execução"
+__AutoRescue_enabled;1;"Ocorrência textual; não demonstra execução"
+__AutoExecute_enabled;1;"Ocorrência textual; não demonstra execução"
+PATCH_INTEGRITY_FAILED;1;"Ocorrência textual; não demonstra execução"

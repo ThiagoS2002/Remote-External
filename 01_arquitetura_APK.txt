@@ -1,0 +1,21 @@
+SX2 — GERAÇÃO APK (PROXY V7)
+Fonte: 02_diagnostico_tecnico_completo.txt, seções 1–7, 11–12; inventários do kit 06. APK e entradas DEX/ELF reabertos nesta montagem.
+
+1. CONTÊINER E CAMADAS
+APK Android com 1.005 entradas; o manifesto e os recursos compilados suportam interface e ciclo de vida. Há seis DEX e quatro bibliotecas ELF, em duas arquiteturas. O arquivo de assets protegido possui 18.575.711 bytes e corresponde a uma entrada do APK. O relatório histórico registra um ZIP interno de 1.004 entradas, incluindo um contêiner de patches, recursos, metadados Kotlin e manifesto. O ZIP interno não contém DEX e não equivale a um APK instalável. A proteção dos assets e a proteção do código são camadas diferentes.
+
+2. CÓDIGO GERENCIADO E NATIVO
+classes.dex e classes2.dex: predominantemente infraestrutura e dependências, segundo o dossiê.
+classes3.dex, classes4.dex e classes5.dex: agrupam a lógica específica do pacote e declarações de métodos nativos (60, 69 e 2, respectivamente, segundo os inventários anteriores).
+classes6.dex: associado à camada de inicialização/proteção.
+lib123.so: biblioteca JNI, 131 exportações Java_ em cada arquitetura segundo o inventário anterior. Indícios de lógica nativa, UI e lógica de negócio; não constitui backend remoto.
+libnp_protect_res.so: associada à proteção de recursos e inicialização; referências a Zstandard e XHook. Não é possível atribuir a cada referência um comportamento observado.
+
+3. LICENCIAMENTO E COMUNICAÇÃO
+O dossiê relata referências a rede HTTP, JSON, autenticação HMAC e identificadores persistentes. A comunicação de licenciamento parece separada do cliente do jogo. A implementação remota PHP, banco de dados, credenciais e estado atual do serviço não foram obtidos.
+
+4. PATCHES
+O contêiner interno continha quatro amostras antigas de 20.867 bytes. Duas eram idênticas. Os relatórios registram referências a código gerenciado Unity/InjectFix, integração Android e operações de rede/arquivo/criptografia. A possibilidade de carregamento de componentes externos é hipótese; a execução e a cadeia causal não foram demonstradas. A autorização pelo carregador oficial permanece desconhecida.
+
+5. COMPONENTES DESCARTADOS DESTA ENTREGA
+Imagens, sons, layouts, recursos de bibliotecas, aliases, assinaturas auxiliares, materiais duplicados e inventários de instruções não são necessários para compreender a arquitetura. Os DEX e ELF selecionados estão no ZIP de evidências APK da edição revisada; o instalador completo e os assets encapsulados permanecem na fonte original. Não há instruções de ativação.

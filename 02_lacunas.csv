@@ -1,0 +1,11 @@
+﻿id;tema;evidencia;lacuna;evidencia_necessaria;prioridade;status
+L01;Autorização do patch;Configuração e referências InjectFix;Aceitação na build oficial e causa original;Código/política do carregador e registro de decisão em build identificada;P0;Pendente
+L02;Serviço local;"Frontend prevê HTTP local; binário contém referência Socket";Processo hospedeiro e vínculo causal com patch;Telemetria autorizada de processo e ciclo de vida;P1;Pendente
+L03;ESP;Painel anuncia recursos e binário contém campos associados;Renderização efetiva e dados replicados;Teste oficial de renderização e política de dados;P1;Pendente
+L04;Ações de partida;Referências a munição, reanimação e finalização;Efeitos aceitos pelo servidor;Resultado de testes de invariantes em ambiente oficial;P1;Pendente
+L05;Módulo remoto;Referência a buffer de bytes;Natureza e execução de conteúdo externo;Inventário de componentes autorizados e eventos oficiais de carregamento;P1;Pendente
+L06;Licenciamento;Frontend prevê autenticação remota;Lógica privada e estado atual do backend SX2;"Não necessário para validar a defesa do jogo; não contatar infraestrutura de terceiros";P2;Fora do escopo de correção
+L07;Criptografia;Relatório 08 registra chave pública e referências criptográficas;Fluxo completo e autorização pelo jogo;"Política oficial de confiança e testes de assinatura; não requer chave privada de terceiros";P0;Pendente
+L08;Descarregamento;Referências a operações de encerramento em relatório anterior;Execução real e persistência das alterações;Registros oficiais de ciclo de vida e integridade;P1;Pendente
+L09;Eficácia após correção;Protocolo 31 estabelece critérios propostos;Neutralização na versão atual;Resultados oficiais T01–T15 e regressões aplicáveis;P0;Pendente
+L10;Precisão do detector;"Hash conhecido reconhecido; 112 tipos no prefixo";Generalização para outras variantes e patches legítimos;Corpus independente, rótulos e taxas com denominadores;P2;Pendente

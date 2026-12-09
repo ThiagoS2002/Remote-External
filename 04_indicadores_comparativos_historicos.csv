@@ -1,0 +1,26 @@
+﻿referencia;1F;2F;3F;4F;Web Proxy;interpretacao
+IFix.ILFixInterfaceBridge;2;2;2;2;2;Tecnologia legítima
+IFix.WrappersManagerImpl;1;1;1;1;1;Tecnologia legítima
+Assembly-CSharp;7;7;7;7;23;Contexto
+UnityEngine;44;44;44;44;55;Contexto
+COW.GamePlay.Player;1;1;1;1;1;Contexto
+UnityEngine.Camera;1;1;1;1;1;Contexto
+WorldToScreenPoint;1;1;1;1;1;Contexto
+get_CurHP;1;1;1;1;1;Contexto
+get_MaxHP;1;1;1;1;1;Contexto
+IsLocalTeammate;1;1;1;1;1;Contexto
+testCodePatch;0;0;0;0;1;Política de autorização a confirmar
+resetGuest;0;0;0;0;1;"Configuração; efeito desconhecido"
+java.net.URL;1;1;1;1;0;API genérica
+FileOutputStream;1;1;1;1;0;API genérica
+AES/CTR/NoPadding;1;1;1;1;0;API criptográfica genérica
+System.Net.Sockets.Socket;0;0;0;0;3;API genérica
+UnityWebRequest;0;0;0;0;6;API genérica
+__RemoteModuleBytes;0;0;0;0;1;"Referência; execução não comprovada"
+__EspLineEnabled;0;0;0;0;1;"Referência funcional; execução não comprovada"
+__EspBoxEnabled;0;0;0;0;1;"Referência funcional; execução não comprovada"
+__EspHPEnabled;0;0;0;0;1;"Referência funcional; execução não comprovada"
+UnlimitedAmmo;0;0;0;0;1;"Referência funcional; execução não comprovada"
+__AutoRescue_enabled;0;0;0;0;1;"Referência funcional; execução não comprovada"
+__AutoExecute_enabled;0;0;0;0;1;"Referência funcional; execução não comprovada"
+PATCH_INTEGRITY_FAILED;0;0;0;0;1;"Texto; não comprova validação oficial"

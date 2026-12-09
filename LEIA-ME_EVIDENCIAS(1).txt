@@ -1,0 +1,1 @@
+Dez componentes binários isolados da geração APK (seis DEX e quatro ELF), recuperados previamente e comparados byte a byte às entradas do APK original nesta revisão. Não contém instalador, recursos, manifesto operacional ou procedimentos de execução. Os patches antigos continuam identificados por seus hashes na comparação; não foram reextraídos nesta revisão.

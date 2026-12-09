@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "494723c2b2495006c90e0b69c9be7c81bcb735b168ed2c3590b79eb290f7c5eb",
+  "assets_sha256": "77f1620ff9433f2673dbf20b31e64fbfa4d952ebad0031f27a502a52e44a618b",
+  "zip_interno_sha256": "2656f94bc0c59a560d066d0746b4ccd92da8c579378f2c8fd473168749281400",
+  "all01_sha256": "31a4d036747dfdf45dbffdf50eb9519841945e611da4f250bb704a20de0e1432",
+  "apk_entradas": 1005,
+  "zip_interno_entradas": 1004,
+  "recursos": 989,
+  "recursos_unicos_sha256": 948,
+  "nomes_inequivocos": 914,
+  "nomes_ambiguos": 75,
+  "recursos_identicos_no_externo": 989,
+  "xml_legiveis": 773,
+  "permissoes_declaradas": 19,
+  "permissoes_distintas": 11,
+  "metodos_nativos_pacote": 131,
+  "crc_apk": "OK",
+  "crc_zip_interno": "OK",
+  "crc_all01": "OK"
+}

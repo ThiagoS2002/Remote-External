@@ -1,0 +1,8 @@
+PROJETO ENGENHARIA REVERSA 2.0 — EDIÇÃO REVISADA
+Objetivo: entrega de evidências e documentação para investigação técnica autorizada.
+Começar por 00_GUIA_PARA_DESENVOLVEDOR.txt e 00_VISAO_GERAL.txt.
+ZIPs 01–04: arquitetura, referências, comparação, proveniência e lacunas.
+ZIP 05: originais Web Proxy, incluindo Assembly-CSharp-patch.bytes.
+ZIP 06: seis DEX e quatro ELF isolados da geração APK, verificados contra a fonte original.
+MANIFESTO_SHA256.csv: hashes e tamanhos dos arquivos externos e de cada entrada interna.
+Não é uma reconstrução funcional. Não contém APK instalável completo, assets protegidos completos nem procedimentos de ativação. Os quatro patches antigos estão documentados por hash, não incluídos como binários nesta revisão. A causa raiz e a neutralização continuam não confirmadas. Nenhum servidor foi contatado.

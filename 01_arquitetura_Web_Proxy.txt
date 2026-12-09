@@ -1,0 +1,17 @@
+SX2 — GERAÇÃO WEB PROXY
+Fontes: PDF WebControl (9 páginas, código numerado até 884), patch binário original, relatório 08 e auditoria 32. Nesta montagem: PDF reextraído e última página renderizada, SHA-256 recalculado e referências textuais do patch contadas.
+
+1. FRONTEND
+O documento captura HTML, CSS e JavaScript do painel. A interface implementa autenticação remota, manutenção local de sessão, indicação de conexão e controle visual de funcionalidades. O código privado PHP não está presente. Algumas linhas longas da captura estão cortadas. Nenhum tráfego real foi capturado.
+
+2. FRONTEIRAS DE CONFIANÇA
+Licenciamento: verifica acesso ao painel, não autorização oficial do jogo. Estado da sessão do navegador: não equivale à execução do patch. Comunicação local: o frontend prevê requisições HTTP a um serviço local, mas não se comprovou o processo que o hospeda. Estado visual: o painel altera o estado mostrado a partir de respostas de rede, sem verificar efeitos reais na partida. Uma indicação ONLINE ou ACTIVATED não comprova execução. O encerramento da sessão web não comprova descarregamento de código. Fontes no PDF: pp. 8–9, linhas 695–834; p. 9, 869–879.
+
+3. BINÁRIO
+Assembly-CSharp-patch.bytes, 103.927 bytes, organização compatível com uma família de patches InjectFix. As contagens estruturais históricas (relatório 08) são 112 tipos externos, 129 blocos de métodos, 9.017 registros de instruções, 70 de exceção, 208 constantes textuais e 197 campos. Contagens estruturais não são prova de chamadas realizadas. Não foi recuperado o código-fonte nem decompilada integralmente a semântica das instruções. Referências a sockets, dados de módulos e APIs de rede sustentam hipóteses de comunicação e componentes adicionais; não provam execução de código remoto.
+
+4. CRIPTOGRAFIA
+O relatório 08 descreve referências RSA, AES e HMAC, constantes HTTP/CORS e a identificação de uma chave pública RSA-3072. A cadeia criptográfica completa e a autorização oficial pelo jogo são desconhecidas. Uma chave encontrada na amostra não é evidência de confiança oficial da Garena.
+
+5. CONFIGURAÇÕES E FUNCIONALIDADES
+Há um arquivo de configuração externo e um aviso textual, preservados no ZIP de evidências Web Proxy da edição revisada. A existência da configuração não prova que o cliente oficial a aceite. O painel anuncia oito recursos: AIM RAGE, ESP LINE, ESP BOX, ESP HEALTH, AUTO + FAST REVIVE, AUTO FINISH, CAR HIT (bloqueado na captura) e UNLIMITED AMMO. As referências binárias pertinentes estão no CSV; não há execução comprovada. Não se conhecem o backend remoto, o estado atual do serviço nem os resultados de uma partida controlada.

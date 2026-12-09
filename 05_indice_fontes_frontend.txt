@@ -1,0 +1,6 @@
+PDF original (incluído no ZIP de evidências Web Proxy): páginas 6–9, código numerado 532–884.
+Pág. 6: configuração geral do painel e lista de funcionalidades.
+Pág. 7: utilitários de comunicação e sessão.
+Pág. 8: autenticação, encerramento de sessão e interface de controle.
+Pág. 9: conexão local, inicialização e restauração de sessão.
+Esta indexação não reproduz rotas, parâmetros, código ou instruções de uso.

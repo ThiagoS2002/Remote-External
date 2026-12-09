@@ -1,0 +1,8 @@
+COMPARAÇÃO DAS DUAS GERAÇÕES
+A geração APK concentra interface Android, DEX, código JNI e recursos protegidos. A geração Web Proxy utiliza uma interface no navegador e apresenta um patch mais amplo, com referências a comunicação .NET/Unity. Os patches antigos têm 20.867 bytes; o Web Proxy tem 103.927 bytes (aprox. 4,98 vezes maior). Quatro arquivos antigos e um novo totalizam quatro conteúdos distintos, conforme o inventário histórico da análise 37. O prefixo comum e referências a InjectFix sustentam uma base tecnológica semelhante, não autoria comum ou equivalência semântica. A comparação textual histórica de sequências distintas de cinco caracteres produziu 19 interseções em 553 elementos da união (Jaccard 3,44%). Tais medidas não representam similaridade de execução.
+
+O que é estruturalmente verificável: arquivos, hashes, componentes, referências literais e lógica do frontend capturado.
+O que permanece inferido: vínculo causal entre serviço local e patch, origem dos componentes externos, autorização e execução efetiva de modificações.
+O que permanece desconhecido: servidor remoto privado, causa raiz do carregador, efeitos efetivos no servidor oficial e neutralização na versão atual.
+
+As tabelas comparativas antigas foram copiadas do pacote 37; não foram recalculadas integralmente nesta montagem. O hash do Web Proxy foi recalculado.

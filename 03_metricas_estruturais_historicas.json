@@ -1,0 +1,16 @@
+{
+  "tamanho_bytes": 103927,
+  "tipos_externos": 112,
+  "blocos_metodos": 129,
+  "registros_instrucao": 9017,
+  "registros_excecao": 70,
+  "constantes_textuais": 208,
+  "campos_total": 197,
+  "campos_novos": 173,
+  "campos_existentes": 24,
+  "campos_prefixo_esp": 108,
+  "metodos_externos_contagem_declarada": 187,
+  "rsa_spki_sha256": "b0fcab57ba0186464b14218637477b40de78601d757937c01e915a4a32053ba0",
+  "evidencia": "estatica; não comprova execução",
+  "proveniencia": "Contagens do relatório 08, reconsultadas nesta montagem; não reparseadas integralmente."
+}

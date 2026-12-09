@@ -1,0 +1,23 @@
+VISÃO GERAL — COMO AS CAMADAS SE RELACIONAM
+
+GERAÇÃO 1 — APK
+Interface Android / recursos compilados
+    | associação estrutural, não uma sequência de execução comprovada
+Código DEX e JNI (bibliotecas nativas)
+    | componentes de proteção e recursos encapsulados
+Contêiner de patches Unity/InjectFix
+    | hipótese de interação com código externo
+Ambiente do jogo — aceitação e execução não comprovadas
+
+GERAÇÃO 2 — WEB PROXY
+Interface de navegador — licenciamento remoto e estado de sessão
+    | comunicação local prevista pelo código do painel
+Serviço local — processo hospedeiro não comprovado
+    | associação sugerida por referências de rede no patch
+Patch Unity/InjectFix — campos e referências funcionais
+    | autorização e efeitos reais ainda não comprovados
+Ambiente do jogo / servidor oficial
+
+O backend privado não está presente em nenhuma das amostras examinadas. O frontend e o backend de licenciamento não são equivalentes ao carregador de código do jogo. Bibliotecas legítimas de atualização, rede e renderização também aparecem em aplicações normais; seus nomes isolados não comprovam irregularidade. A fronteira de confiança relevante é a autorização de código e a validação do estado oficial. Os arquivos internos do projeto separam observações diretas, resultados históricos e hipóteses.
+
+PRIORIDADE DE INVESTIGAÇÃO: identificar a versão oficial e a política de carregamento, obter registros sanitizados de aceitação/rejeição, verificar runtime e efeitos autoritativos. Nenhum resultado oficial foi fornecido para confirmar neutralização.

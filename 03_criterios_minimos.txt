@@ -1,0 +1,8 @@
+PARA VALIDAÇÃO OFICIAL
+1. Confirmar a build e a política de autorização do carregador.
+2. Verificar em registros oficiais se código externo foi aceito e executado.
+3. Confirmar identidade do componente hospedeiro de comunicação local.
+4. Confirmar invariantes autoritativos e minimização de dados transmitidos.
+5. Confirmar a preservação do funcionamento legítimo.
+6. Usar corpus independente para avaliar falsos positivos.
+Não se deve confundir a resposta do painel com execução real. A causa original e a neutralização ainda não foram confirmadas. A investigação não requer aquisição de licença, credenciais ou contato com o serviço investigado.

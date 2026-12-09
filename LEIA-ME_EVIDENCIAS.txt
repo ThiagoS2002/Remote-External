@@ -1,0 +1,1 @@
+Amostras originais fornecidas pelo investigador, copiadas byte a byte. O assembly é um patch binário, não o assembly oficial completo do jogo. O PDF é uma captura estática do frontend e não contém o backend PHP. Tratar em ambiente autorizado e isolado; não executar, instalar ou interagir com o serviço em produção.

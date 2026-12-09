@@ -1,0 +1,5 @@
+﻿arquivo;bytes;sha256;verificacao
+lib/arm64-v8a/lib123.so;598112;2c46f090fcf46acfd5b32f32fb42f967d66811d1a9e2b9f30ea39648c83b5485;Recalculado nesta montagem
+lib/arm64-v8a/libnp_protect_res.so;188048;6cbfa9286cf8719ebddec2e30b0d63b2b351d43e8fa91c0a5e55185b4be1e51a;Recalculado nesta montagem
+lib/armeabi-v7a/lib123.so;383100;89391d8649d59bbe67755357a3000b308a8a80683662f7ce64362b7986bfcb10;Recalculado nesta montagem
+lib/armeabi-v7a/libnp_protect_res.so;190932;ba235ffdc85ae8c3c88a1e9fd9970c51fa4e4bbd1e6e219187b8b3d7dd577b14;Recalculado nesta montagem
